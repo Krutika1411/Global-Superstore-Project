@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profit Prediction | Global Superstore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1E3D; --blue:#1E4FD8; --sky:#3FA9F5;
+    --ice:#F4F8FF; --slate:#5C6B85; --line:#E1E8F5; --white:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',sans-serif;background:var(--ice);color:var(--navy);-webkit-font-smoothing:antialiased;}
+  h1{font-family:'Space Grotesk',sans-serif;}
+
+  .topbar{
+    display:flex;align-items:center;gap:14px;
+    padding:20px 48px;background:var(--navy);color:var(--white);
+  }
+  .brand-mark{
+    width:32px;height:32px;border-radius:8px;
+    background:linear-gradient(135deg,var(--sky),var(--blue));
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Space Grotesk';font-weight:700;font-size:14px;color:var(--navy);
+  }
+  .brand-name{font-family:'Space Grotesk';font-weight:600;font-size:15px;}
+  .back-link{
+    margin-left:auto;color:#C6D3EE;text-decoration:none;font-size:13.5px;font-weight:500;
+    display:flex;align-items:center;gap:6px;
+  }
+  .back-link:hover{color:var(--white);}
+
+  .page-head{max-width:760px;margin:0 auto;padding:44px 24px 0;}
+  .eyebrow{color:var(--blue);font-size:12.5px;font-weight:600;letter-spacing:1px;text-transform:uppercase;}
+  .page-head h1{font-size:32px;margin-top:8px;}
+  .page-head p{color:var(--slate);font-size:14.5px;margin-top:8px;}
+
+  .card{
+    max-width:760px;margin:28px auto 64px;background:var(--white);
+    border:1px solid var(--line);border-radius:16px;
+    padding:36px;box-shadow:0 12px 32px -18px rgba(11,30,61,0.15);
+  }
+  .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;}
+  .field{display:flex;flex-direction:column;gap:6px;}
+  .field.full{grid-column:1/-1;}
+  label{font-size:12.5px;font-weight:600;color:var(--slate);text-transform:uppercase;letter-spacing:0.4px;}
+  select,input{
+    font-family:'Inter';font-size:14.5px;color:var(--navy);
+    padding:11px 12px;border:1.5px solid var(--line);border-radius:9px;
+    background:var(--white);outline:none;transition:border-color .15s ease;
+  }
+  select:focus,input:focus{border-color:var(--blue);}
+
+  .submit-btn{
+    margin-top:28px;width:100%;padding:14px;border:none;border-radius:10px;
+    background:var(--blue);color:var(--white);font-family:'Space Grotesk';
+    font-weight:600;font-size:15px;cursor:pointer;transition:background .15s ease;
+  }
+  .submit-btn:hover{background:#1740B8;}
+
+  .result{
+    margin-top:24px;padding:22px;border-radius:12px;
+    background:var(--ice);border:1.5px solid var(--line);
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .result-label{font-size:12.5px;font-weight:600;color:var(--slate);text-transform:uppercase;letter-spacing:0.4px;}
+  .result-value{font-family:'Space Grotesk';font-size:30px;font-weight:700;color:var(--blue);margin-top:4px;}
+
+  @media(max-width:600px){
+    .field-grid{grid-template-columns:1fr;}
+    .topbar,.page-head{padding-left:24px;padding-right:24px;}
+    .card{margin-left:16px;margin-right:16px;padding:24px;}
+  }
+
+  .suggestion{
+    margin-top:16px;padding:20px 22px;border-radius:12px;
+    border-left:4px solid var(--blue);background:var(--ice);
+  }
+  .suggestion.positive{border-left-color:#16A34A;background:#F0FDF4;}
+  .suggestion.warning{border-left-color:#D97706;background:#FFFBEB;}
+  .suggestion.danger{border-left-color:#DC2626;background:#FEF2F2;}
+  .suggestion-heading{font-family:'Space Grotesk';font-weight:600;font-size:15px;margin-bottom:8px;}
+  .suggestion ul{margin:0;padding-left:18px;}
+  .suggestion li{font-size:13.5px;color:var(--slate);line-height:1.7;}
+
+  .confidence-badge{
+    display:inline-flex;align-items:center;gap:6px;
+    margin-top:10px;padding:5px 12px;border-radius:20px;
+    background:var(--ice);border:1px solid var(--line);
+    font-size:12px;font-weight:600;color:var(--slate);
+  }
+  .confidence-dot{width:7px;height:7px;border-radius:50%;background:var(--blue);}
+
+  .download-row{display:flex;gap:12px;margin-top:16px;}
+  .download-btn{
+    flex:1;padding:12px;border-radius:9px;border:1.5px solid var(--line);
+    background:var(--white);color:var(--navy);font-family:'Inter';font-weight:600;
+    font-size:13.5px;cursor:pointer;transition:border-color .15s ease,background .15s ease;
+  }
+  .download-btn:hover{border-color:var(--blue);background:var(--ice);}
+  @media print{
+    .topbar,.page-head,form,.download-row,.back-link{display:none !important;}
+    body{background:white;}
+    .card{box-shadow:none;border:none;max-width:100%;margin:0;padding:0;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand-mark">GS</div>
+    <div class="brand-name">Global Superstore</div>
+    <a class="back-link" href="/">← Back to Home</a>
+  </div>
+
+  <div class="page-head">
+    <div class="eyebrow">Prediction Tool</div>
+    <h1>Profit Prediction</h1>
+    <p>Enter the order details below to get an instant estimated profit value.</p>
+  </div>
+
+  <div class="card">
+    <form method="POST">
+      <div class="field-grid">
+        <div class="field">
+          <label>Category</label>
+          <select name="Category">
+            <option value="Furniture">Furniture</option>
+            <option value="Office Supplies">Office Supplies</option>
+            <option value="Technology">Technology</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Sub Category</label>
+          <select name="Sub.Category">
+            <option value="Phones">Phones</option>
+            <option value="Chairs">Chairs</option>
+            <option value="Storage">Storage</option>
+            <option value="Tables">Tables</option>
+            <option value="Binders">Binders</option>
+            <option value="Machines">Machines</option>
+            <option value="Copiers">Copiers</option>
+            <option value="Bookcases">Bookcases</option>
+            <option value="Appliances">Appliances</option>
+            <option value="Furnishings">Furnishings</option>
+            <option value="Art">Art</option>
+            <option value="Envelopes">Envelopes</option>
+            <option value="Fasteners">Fasteners</option>
+            <option value="Labels">Labels</option>
+            <option value="Paper">Paper</option>
+            <option value="Supplies">Supplies</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Market</label>
+          <select name="Market">
+            <option value="US">US</option>
+            <option value="Africa">Africa</option>
+            <option value="Canada">Canada</option>
+            <option value="EMEA">EMEA</option>
+            <option value="EU">EU</option>
+            <option value="LATAM">LATAM</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Region</label>
+          <select name="Region">
+            <option value="West">West</option>
+            <option value="East">East</option>
+            <option value="North">North</option>
+            <option value="South">South</option>
+            <option value="Central">Central</option>
+            <option value="Central Asia">Central Asia</option>
+            <option value="North Asia">North Asia</option>
+            <option value="Southeast Asia">Southeast Asia</option>
+            <option value="Oceania">Oceania</option>
+            <option value="EMEA">EMEA</option>
+            <option value="Canada">Canada</option>
+            <option value="Caribbean">Caribbean</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Segment</label>
+          <select name="Segment">
+            <option value="Consumer">Consumer</option>
+            <option value="Corporate">Corporate</option>
+            <option value="Home Office">Home Office</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Ship Mode</label>
+          <select name="Ship.Mode">
+            <option value="Standard Class">Standard Class</option>
+            <option value="Second Class">Second Class</option>
+            <option value="First Class">First Class</option>
+            <option value="Same Day">Same Day</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Order Priority</label>
+          <select name="Order.Priority">
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+            <option value="Low">Low</option>
+            <option value="Critical">Critical</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Quantity</label>
+          <input type="number" name="Quantity" value="1" min="1">
+        </div>
+
+        <div class="field">
+          <label>Discount (0 to 1)</label>
+          <input type="number" step="0.01" min="0" max="1" name="Discount" value="0">
+        </div>
+
+        <div class="field">
+          <label>Shipping Cost</label>
+          <input type="number" step="0.01" name="Shipping.Cost" value="0">
+        </div>
+
+        <div class="field">
+          <label>Order Date</label>
+          <input type="date" name="Order.Date" required>
+        </div>
+
+        <div class="field">
+          <label>Ship Date</label>
+          <input type="date" name="Ship.Date" required>
+        </div>
+      </div>
+
+      <button class="submit-btn" type="submit">Predict Profit</button>
+    </form>
+
+    {% if prediction is not none %}
+    <div class="result">
+      <div>
+        <div class="result-label">Predicted Profit</div>
+        <div class="result-value">₹{{ prediction }}</div>
+      <div class="confidence-badge"><span class="confidence-dot"></span>Model Confidence: {{ confidence }}%</div>
+      <div class="download-row" id="downloadRow">
+        <button class="download-btn" onclick="window.print()">Download as PDF</button>
+        <button class="download-btn" onclick="downloadCSV()">Download as CSV</button>
+      </div>
+      </div>
+    </div>
+
+    {% if suggestion %}
+    <div class="suggestion {{ suggestion.type }}">
+      <div class="suggestion-heading">{{ suggestion.heading }}</div>
+      <ul>
+        {% for item in suggestion.points %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+    {% endif %}
+  </div>
+
+
+<script>
+function downloadCSV() {
+  const form = document.querySelector('form');
+  const formData = new FormData(form);
+  let rows = [["Field","Value"]];
+  for (const [key, value] of formData.entries()) {
+    rows.push([key, value]);
+  }
+  const resultValue = document.querySelector('.result-value');
+  if (resultValue) {
+    rows.push(["Predicted Profit", resultValue.textContent.trim()]);
+  }
+  const csvContent = rows.map(r => r.map(v => '"' + String(v).replace(/"/g,'""') + '"').join(",")).join("\n");
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = "profit_prediction.csv";
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+</script>
+</body>
+</html>

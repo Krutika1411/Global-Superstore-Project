@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Superstore | Sales & Profit Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --navy:#0B1E3D;
+    --blue:#1E4FD8;
+    --sky:#3FA9F5;
+    --ice:#F4F8FF;
+    --slate:#5C6B85;
+    --line:#E1E8F5;
+    --white:#FFFFFF;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--ice);
+    color:var(--navy);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 48px;
+    background:var(--navy);
+    color:var(--white);
+  }
+
+  .brand{display:flex;align-items:center;gap:12px;}
+
+  .brand-mark{
+    width:34px;height:34px;border-radius:8px;
+    background:linear-gradient(135deg,var(--sky),var(--blue));
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Space Grotesk';font-weight:700;
+    font-size:16px;color:var(--navy);
+  }
+
+  .brand-name{
+    font-family:'Space Grotesk';
+    font-weight:600;font-size:17px;
+    letter-spacing:0.2px;
+  }
+
+  .brand-sub{
+    font-size:11px;color:#9FB3DE;
+    letter-spacing:0.5px;text-transform:uppercase;
+    margin-top:1px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:64px 48px 100px;
+    background:linear-gradient(180deg,var(--navy) 0%, var(--navy) 55%, var(--ice) 55%);
+  }
+
+  .hero-inner{max-width:1180px;margin:0 auto;}
+
+  .eyebrow{
+    color:var(--sky);font-size:13px;font-weight:600;
+    letter-spacing:1.5px;text-transform:uppercase;
+    margin-bottom:14px;
+  }
+
+  .hero h1{
+    color:var(--white);
+    font-size:clamp(30px,4vw,46px);
+    font-weight:700;line-height:1.15;
+    max-width:680px;
+  }
+
+  .hero p{
+    color:#C6D3EE;font-size:16px;
+    line-height:1.6;max-width:520px;
+    margin-top:16px;
+  }
+
+  /* ---------- KPI cards ---------- */
+  .kpi-row{
+    max-width:1180px;margin:0 auto;
+    display:grid;grid-template-columns:repeat(4,1fr);
+    gap:20px;margin-top:56px;
+    padding:0 48px;position:relative;z-index:2;
+  }
+
+  .kpi-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:14px;padding:24px 22px;
+    box-shadow:0 8px 24px -12px rgba(11,30,61,0.12);
+    position:relative;overflow:hidden;
+  }
+
+  .kpi-card::before{
+    content:"";position:absolute;
+    top:0;left:0;width:4px;height:100%;
+    background:var(--blue);
+  }
+
+  .kpi-label{
+    font-size:12px;color:var(--slate);
+    font-weight:600;text-transform:uppercase;
+    letter-spacing:0.6px;
+  }
+
+  .kpi-value{
+    font-family:'Space Grotesk';
+    font-size:28px;font-weight:700;
+    margin-top:8px;color:var(--navy);
+  }
+
+  .kpi-value span{
+    font-size:16px;font-weight:600;
+    color:var(--slate);
+  }
+
+  /* ---------- Sections ---------- */
+  .section{
+    max-width:1180px;margin:0 auto;
+    padding:64px 48px 80px;
+  }
+
+  .section-head{
+    display:flex;align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:28px;flex-wrap:wrap;gap:8px;
+  }
+
+  .section-head h2{font-size:24px;font-weight:600;}
+
+  .section-head p{color:var(--slate);font-size:14px;}
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+  }
+
+  .nav-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:14px;padding:26px;
+    text-decoration:none;color:var(--navy);
+    display:flex;flex-direction:column;gap:10px;
+    transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+  }
+
+  .nav-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 16px 32px -16px rgba(30,79,216,0.28);
+    border-color:var(--blue);
+  }
+
+  .nav-icon{
+    width:42px;height:42px;border-radius:10px;
+    background:var(--ice);
+    display:flex;align-items:center;
+    justify-content:center;font-size:20px;
+  }
+
+  .nav-title{
+    font-family:'Space Grotesk';
+    font-weight:600;font-size:17px;
+  }
+
+  .nav-desc{
+    font-size:13.5px;color:var(--slate);
+    line-height:1.5;
+  }
+
+  .nav-tag{
+    margin-top:auto;padding-top:10px;
+    font-size:12px;font-weight:600;
+    color:var(--blue);
+    display:flex;align-items:center;gap:6px;
+  }
+
+  .nav-card.disabled{opacity:0.55;pointer-events:none;}
+
+  .badge{
+    font-size:10px;font-weight:700;color:var(--slate);
+    background:var(--ice);border:1px solid var(--line);
+    padding:2px 8px;border-radius:20px;
+    letter-spacing:0.4px;
+  }
+
+  /* ---------- Power BI clickable card ---------- */
+  .dashboard-toggle{
+    width:100%;
+    font-family:inherit;
+    text-align:left;
+    cursor:pointer;
+  }
+
+  /* ---------- Dashboard Gallery ---------- */
+  #dashboardGallery{
+    margin-top:30px;
+  }
+
+  #dashboardGallery[hidden]{
+    display:none !important;
+  }
+
+  .dashboard-gallery-head{
+    margin-bottom:20px;
+  }
+
+  .dashboard-gallery-head h3{
+    font-size:20px;
+    margin-bottom:6px;
+  }
+
+  .dashboard-gallery-head p{
+    color:var(--slate);
+    font-size:13px;
+  }
+
+  .dashboard-card{
+    padding:14px;
+    overflow:hidden;
+  }
+
+  .dashboard-card img{
+    width:100%;
+    height:190px;
+    object-fit:contain;
+    background:#F4F8FF;
+    border-radius:10px;
+    display:block;
+  }
+
+  .dashboard-card .nav-title{margin-top:5px;}
+
+  footer{
+    text-align:center;padding:28px;
+    color:var(--slate);font-size:12.5px;
+    border-top:1px solid var(--line);
+  }
+
+  @media(max-width:900px){
+    .kpi-row{grid-template-columns:repeat(2,1fr);}
+    .topbar,.hero,.section{
+      padding-left:24px;padding-right:24px;
+    }
+  }
+
+  @media(max-width:520px){
+    .kpi-row{
+      grid-template-columns:1fr;
+      padding:0 24px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark">GS</div>
+      <div>
+        <div class="brand-name">Global Superstore</div>
+        <div class="brand-sub">Sales &amp; Profit Intelligence</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Retail Analytics · ML Forecasting</div>
+      <h1>See what's selling. Predict what's next.</h1>
+      <p>A single workspace for exploring Global Superstore's order history and forecasting sales, profit, quantity, and discount for any new order.</p>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Sales</div>
+        <div class="kpi-value">₹{{ total_sales }}</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Total Profit</div>
+        <div class="kpi-value">₹{{ total_profit }}</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Total Orders</div>
+        <div class="kpi-value">{{ total_orders }}</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Total Customers</div>
+        <div class="kpi-value">{{ total_customers }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---------- Prediction Tools ---------- -->
+  <div class="section">
+    <div class="section-head">
+      <h2>Prediction Tools</h2>
+      <p>Fill in order details, get an instant ML-based estimate</p>
+    </div>
+
+    <div class="grid">
+      <a class="nav-card" href="/sales">
+        <div class="nav-icon">📈</div>
+        <div class="nav-title">Sales Prediction</div>
+        <div class="nav-desc">Estimate expected sales value for a given order profile.</div>
+        <div class="nav-tag">Open tool →</div>
+      </a>
+
+      <a class="nav-card" href="/profit">
+        <div class="nav-icon">💰</div>
+        <div class="nav-title">Profit Prediction</div>
+        <div class="nav-desc">Forecast expected profit margin before the order ships.</div>
+        <div class="nav-tag">Open tool →</div>
+      </a>
+
+      <a class="nav-card" href="/quantity">
+        <div class="nav-icon">📦</div>
+        <div class="nav-title">Quantity Prediction</div>
+        <div class="nav-desc">Predict the likely order quantity for similar products.</div>
+        <div class="nav-tag">Open tool →</div>
+      </a>
+
+      <a class="nav-card" href="/discount">
+        <div class="nav-icon">🎯</div>
+        <div class="nav-title">Discount Prediction</div>
+        <div class="nav-desc">Estimate a reasonable discount for the order context.</div>
+        <div class="nav-tag">Open tool →</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ---------- Analytics ---------- -->
+  <div class="section" style="padding-top:0;">
+    <div class="section-head">
+      <h2>Analytics</h2>
+      <p>Explore your business insights</p>
+    </div>
+
+    <div class="grid">
+
+      <a class="nav-card" href="/analysis">
+        <div class="nav-icon">📊</div>
+        <div class="nav-title">Sales Analysis</div>
+        <div class="nav-desc">Category, region, and trend breakdowns.</div>
+        <div class="nav-tag">Open tool →</div>
+      </a>
+
+      <!-- Existing Power BI option - now clickable -->
+      <button
+        type="button"
+        class="nav-card dashboard-toggle"
+        id="dashboardToggle"
+        aria-expanded="false"
+        aria-controls="dashboardGallery"
+        onclick="toggleDashboardGallery()">
+
+        <div class="nav-icon">📋</div>
+        <div class="nav-title">Power BI Dashboard</div>
+        <div class="nav-desc">Executive summary across all six report pages.</div>
+        <div class="nav-tag" id="dashboardButtonText">View dashboards ↓</div>
+
+      </button>
+
+    </div>
+
+    <!-- Dashboard images appear here when the card is clicked -->
+    <div id="dashboardGallery" hidden>
+
+      <div class="dashboard-gallery-head">
+        <h3>Power BI Dashboard Gallery</h3>
+        <p>Select any dashboard to view it in full size.</p>
+      </div>
+
+      <div class="grid">
+
+        <a class="nav-card dashboard-card"
+           href="{{ url_for('static', filename='images/executive.png') }}"
+           target="_blank">
+          <img src="{{ url_for('static', filename='images/executive.png') }}" alt="Executive Dashboard">
+          <div class="nav-title">Executive Summary</div>
+          <div class="nav-desc">Overall business performance and key KPIs.</div>
+          <div class="nav-tag">View Dashboard →</div>
+        </a>
+
+        <a class="nav-card dashboard-card"
+           href="{{ url_for('static', filename='images/sales.png') }}"
+           target="_blank">
+          <img src="{{ url_for('static', filename='images/sales.png') }}" alt="Sales Dashboard">
+          <div class="nav-title">Sales Dashboard</div>
+          <div class="nav-desc">Sales trends and regional performance.</div>
+          <div class="nav-tag">View Dashboard →</div>
+        </a>
+
+        <a class="nav-card dashboard-card"
+           href="{{ url_for('static', filename='images/profit.png') }}"
+           target="_blank">
+          <img src="{{ url_for('static', filename='images/profit.png') }}" alt="Profit Dashboard">
+          <div class="nav-title">Profit Dashboard</div>
+          <div class="nav-desc">Profitability and discount analysis.</div>
+          <div class="nav-tag">View Dashboard →</div>
+        </a>
+
+        <a class="nav-card dashboard-card"
+           href="{{ url_for('static', filename='images/customer.png') }}"
+           target="_blank">
+          <img src="{{ url_for('static', filename='images/customer.png') }}" alt="Customer Dashboard">
+          <div class="nav-title">Customer Dashboard</div>
+          <div class="nav-desc">Customer segments and purchasing insights.</div>
+          <div class="nav-tag">View Dashboard →</div>
+        </a>
+
+        <a class="nav-card dashboard-card"
+           href="{{ url_for('static', filename='images/product.png') }}"
+           target="_blank">
+          <img src="{{ url_for('static', filename='images/product.png') }}" alt="Product Dashboard">
+          <div class="nav-title">Product Dashboard</div>
+          <div class="nav-desc">Product and category performance.</div>
+          <div class="nav-tag">View Dashboard →</div>
+        </a>
+
+        <a class="nav-card dashboard-card"
+           href="{{ url_for('static', filename='images/forecast.png') }}"
+           target="_blank">
+          <img src="{{ url_for('static', filename='images/forecast.png') }}" alt="Forecast Dashboard">
+          <div class="nav-title">Forecast &amp; Prediction</div>
+          <div class="nav-desc">Business forecasting and predictions.</div>
+          <div class="nav-tag">View Dashboard →</div>
+        </a>
+
+      </div>
+    </div>
+
+  </div>
+
+  <footer>Global Superstore Sales Analytics &amp; Prediction System</footer>
+
+  <script>
+    function toggleDashboardGallery() {
+      const gallery = document.getElementById("dashboardGallery");
+      const button = document.getElementById("dashboardToggle");
+      const buttonText = document.getElementById("dashboardButtonText");
+
+      const isHidden = gallery.hidden;
+
+      gallery.hidden = !isHidden;
+      button.setAttribute("aria-expanded", isHidden);
+
+      if (isHidden) {
+        buttonText.textContent = "Hide dashboards ↑";
+        gallery.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        buttonText.textContent = "View dashboards ↓";
+      }
+    }
+  </script>
+
+</body>
+</html>

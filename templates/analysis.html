@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Analysis | Global Superstore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+  :root{
+    --navy:#0B1E3D; --blue:#1E4FD8; --sky:#3FA9F5;
+    --ice:#F4F8FF; --slate:#5C6B85; --line:#E1E8F5; --white:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',sans-serif;background:var(--ice);color:var(--navy);-webkit-font-smoothing:antialiased;}
+  h1,h2{font-family:'Space Grotesk',sans-serif;}
+
+  .topbar{
+    display:flex;align-items:center;gap:14px;
+    padding:20px 48px;background:var(--navy);color:var(--white);
+  }
+  .brand-mark{
+    width:32px;height:32px;border-radius:8px;
+    background:linear-gradient(135deg,var(--sky),var(--blue));
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Space Grotesk';font-weight:700;font-size:14px;color:var(--navy);
+  }
+  .brand-name{font-family:'Space Grotesk';font-weight:600;font-size:15px;}
+  .back-link{
+    margin-left:auto;color:#C6D3EE;text-decoration:none;font-size:13.5px;font-weight:500;
+  }
+  .back-link:hover{color:var(--white);}
+
+  .page-head{max-width:1180px;margin:0 auto;padding:44px 48px 0;}
+  .eyebrow{color:var(--blue);font-size:12.5px;font-weight:600;letter-spacing:1px;text-transform:uppercase;}
+  .page-head h1{font-size:32px;margin-top:8px;}
+  .page-head p{color:var(--slate);font-size:14.5px;margin-top:8px;}
+
+  .grid{
+    max-width:1180px;margin:32px auto 64px;padding:0 48px;
+    display:grid;grid-template-columns:1fr 1fr;gap:22px;
+  }
+  .chart-card{
+    background:var(--white);border:1px solid var(--line);border-radius:16px;
+    padding:24px;box-shadow:0 10px 28px -18px rgba(11,30,61,0.15);
+  }
+  .chart-card.full{grid-column:1/-1;}
+  .chart-title{font-family:'Space Grotesk';font-weight:600;font-size:15.5px;margin-bottom:16px;}
+  .chart-wrap{position:relative;height:280px;}
+
+  @media(max-width:800px){
+    .grid{grid-template-columns:1fr;}
+    .topbar,.page-head{padding-left:24px;padding-right:24px;}
+    .grid{padding:0 24px;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand-mark">GS</div>
+    <div class="brand-name">Global Superstore</div>
+    <a class="back-link" href="/">← Back to Home</a>
+  </div>
+
+  <div class="page-head">
+    <div class="eyebrow">Analytics</div>
+    <h1>Sales Analysis</h1>
+    <p>A breakdown of historical order data across category, region, time, and customers.</p>
+  </div>
+
+  <div class="grid">
+    <div class="chart-card">
+      <div class="chart-title">Sales by Category</div>
+      <div class="chart-wrap"><canvas id="categoryChart"></canvas></div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-title">Sales by Segment</div>
+      <div class="chart-wrap"><canvas id="segmentChart"></canvas></div>
+    </div>
+
+    <div class="chart-card full">
+      <div class="chart-title">Monthly Sales Trend</div>
+      <div class="chart-wrap"><canvas id="monthlyChart"></canvas></div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-title">Sales by Region</div>
+      <div class="chart-wrap"><canvas id="regionChart"></canvas></div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-title">Top 10 Products by Sales</div>
+      <div class="chart-wrap"><canvas id="productChart"></canvas></div>
+    </div>
+
+    <div class="chart-card full">
+      <div class="chart-title">Top 10 Customers by Sales</div>
+      <div class="chart-wrap"><canvas id="customerChart"></canvas></div>
+    </div>
+  </div>
+
+<script>
+  Chart.defaults.font.family = "'Inter', sans-serif";
+  Chart.defaults.color = "#5C6B85";
+
+  const navy = "#0B1E3D";
+  const blue = "#1E4FD8";
+  const sky  = "#3FA9F5";
+  const palette = ["#1E4FD8","#3FA9F5","#7C3AED","#16A34A","#D97706","#DC2626","#0891B2","#DB2777","#65A30D","#9333EA"];
+
+  new Chart(document.getElementById('categoryChart'), {
+    type: 'doughnut',
+    data: {
+      labels: {{ category_labels|safe }},
+      datasets: [{
+        data: {{ category_values|safe }},
+        backgroundColor: [blue, sky, "#7C3AED"],
+        borderWidth: 0
+      }]
+    },
+    options: { plugins: { legend: { position: 'bottom' } } }
+  });
+
+  new Chart(document.getElementById('segmentChart'), {
+    type: 'doughnut',
+    data: {
+      labels: {{ segment_labels|safe }},
+      datasets: [{
+        data: {{ segment_values|safe }},
+        backgroundColor: [blue, sky, "#16A34A"],
+        borderWidth: 0
+      }]
+    },
+    options: { plugins: { legend: { position: 'bottom' } } }
+  });
+
+  new Chart(document.getElementById('monthlyChart'), {
+    type: 'line',
+    data: {
+      labels: {{ monthly_labels|safe }},
+      datasets: [{
+        label: 'Sales',
+        data: {{ monthly_values|safe }},
+        borderColor: blue,
+        backgroundColor: 'rgba(30,79,216,0.08)',
+        fill: true,
+        tension: 0.3,
+        pointRadius: 0
+      }]
+    },
+    options: {
+      plugins: { legend: { display: false } },
+      scales: { x: { ticks: { maxRotation: 90, minRotation: 90, autoSkip: true, maxTicksLimit: 20 } } }
+    }
+  });
+
+  new Chart(document.getElementById('regionChart'), {
+    type: 'bar',
+    data: {
+      labels: {{ region_labels|safe }},
+      datasets: [{
+        label: 'Sales',
+        data: {{ region_values|safe }},
+        backgroundColor: blue,
+        borderRadius: 6
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      plugins: { legend: { display: false } }
+    }
+  });
+
+  new Chart(document.getElementById('productChart'), {
+    type: 'bar',
+    data: {
+      labels: {{ product_labels|safe }},
+      datasets: [{
+        label: 'Sales',
+        data: {{ product_values|safe }},
+        backgroundColor: sky,
+        borderRadius: 6
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      plugins: { legend: { display: false } },
+      scales: { y: { ticks: { autoSkip: false, font: { size: 10.5 } } } }
+    }
+  });
+
+  new Chart(document.getElementById('customerChart'), {
+    type: 'bar',
+    data: {
+      labels: {{ customer_labels|safe }},
+      datasets: [{
+        label: 'Sales',
+        data: {{ customer_values|safe }},
+        backgroundColor: palette,
+        borderRadius: 6
+      }]
+    },
+    options: {
+      plugins: { legend: { display: false } },
+      scales: { x: { ticks: { autoSkip: false, maxRotation: 45, minRotation: 45, font: { size: 10.5 } } } }
+    }
+  });
+</script>
+
+</body>
+</html>
